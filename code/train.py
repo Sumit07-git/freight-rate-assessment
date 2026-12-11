@@ -73,7 +73,7 @@ print("Duplicate rows:",train.duplicated().sum())  ##for duplicate rows
 
 print("Duplicate load id:",train["load_id"].duplicated().sum())  ##duplicated load ids
 
-print(("Count Negative weights:",train["weight"]<0).sum())  ##negative weights
+print("Count Negative weights:",(train["weight"]<0).sum())  ##negative weights
 print("Date range:",train["date"].min(), "to" , train["date"].max())
 
 print(train["posted_rate"].isnull().sum())  
@@ -139,7 +139,8 @@ print("mae:", round(mae,2))
 print("rmse:", round(rmse,2))
 print("r2:", round(r2,4))
 
-best_iterations = max(1, int(model.best_iteration_) + 1)   
+best_iterations = max(1, int(model.best_iteration_) + 1)  
+print("Best Iteration:",best_iterations) 
 
 X_full,final_mod=feature(train,qs_by_date=qs_by_date)
 final_model=CatBoostRegressor(
